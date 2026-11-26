@@ -538,27 +538,27 @@ function buildWorkflow(intent) {
       analysisSteps: [
         {
           op: "Extraction",
-          title: "Dwelling & Roof Density",
-          detail: "Counted 2D building footprints within focal informal settlement zones to estimate local residential service demand.",
+          title: "Extract dwelling features",
+          detail: "Extracted 2D roof footprints from Cape Town’s high-resolution aerial imagery and LiDAR baseline across informal zones.",
+          formula: "extract(footprints_2d, aerial_8cm, lidar_ndsm)"
+        },
+        {
+          op: "Density",
+          title: "Estimate settlement density",
+          detail: "Aggregated extracted dwelling footprints within mapped Areas of Informality (828 clusters) to estimate local residential service demand.",
           formula: "density = count(footprints_2d) / settlement_area_km2"
         },
         {
-          op: "Disaggregation",
-          title: "Beat-to-Settlement Allocation",
-          detail: "Disaggregated 754 municipal refuse collection beat polygons to overlapping Areas of Informality (828 clusters).",
-          formula: "spatial_overlay(refuse_beats, areas_of_informality)"
+          op: "Overlay",
+          title: "Overlay collection coverage",
+          detail: "Disaggregated 754 municipal refuse collection beats onto informal settlement polygons and measured distance to scheduled beat boundaries.",
+          formula: "spatial_overlay(refuse_beats, aoi_density) + edge_dist"
         },
         {
-          op: "Distance",
-          title: "Beat-Boundary & Access Offset",
-          detail: "Measured distance from dense informal pockets to scheduled collection beat edges and vehicle-accessible roads.",
-          formula: "edge_gap = min_dist(aoi_centroid, beat_boundary)"
-        },
-        {
-          op: "Ranking",
-          title: "Gap Prioritisation",
-          detail: "Ranked five areas across Khayelitsha, Klipfontein, Blaauwberg, and Hout Bay for field verification.",
-          formula: "top_k(composite_gap_score, k=5)"
+          op: "Gap Analysis",
+          title: "Identify potential service gaps",
+          detail: "Ranked five areas across Khayelitsha, Klipfontein, Blaauwberg, and Hout Bay where settlement demand may outpace scheduled collection coverage.",
+          formula: "top_k(service_gap_score, k=5)"
         }
       ],
       onAnalyse: () => {
@@ -611,27 +611,27 @@ function buildWorkflow(intent) {
       step3Text: "Computing watercourse buffers, disaggregating drought exposure, and auditing reporting bias.",
       analysisSteps: [
         {
-          op: "Distance",
-          title: "Watercourse Proximity Buffer",
-          detail: "Calculated 300 m proximity buffers between simulated sewer-spill clusters and 1,611 open drainage channels (Big Lotus, Kuils, Soet Rivers).",
-          formula: "buffer(watercourses, 300m) ∩ sewer_spills_sim"
-        },
-        {
           op: "Disaggregation",
-          title: "Ward-to-Settlement Drought Mapping",
-          detail: "Disaggregated ward-level drought stress indicators onto informal settlement clusters and nearest water quality stations.",
+          title: "Integrate drought indicators",
+          detail: "Disaggregated ward-level drought stress indicators onto Cape Town’s informal settlement corridors and nearby water monitoring stations.",
           formula: "spatial_join(areas_of_informality, wards_drought)"
         },
         {
-          op: "Separation",
-          title: "Non-Causal Evidence Tiering",
-          detail: "Kept observed environmental hazards and exposure separate from clinical health outcomes (pending Tygerberg / City ethics & DSA).",
+          op: "Distance",
+          title: "Map wastewater & watercourse hazards",
+          detail: "Computed 300 m proximity buffers between simulated sewer-spill clusters and 1,611 open watercourses (Big Lotus, Kuils, Soet Rivers).",
+          formula: "buffer(watercourses, 300m) ∩ sewer_spills_sim"
+        },
+        {
+          op: "Exposure",
+          title: "Assess settlement exposure",
+          detail: "Combined residential density, drainage proximity, and drought pressure while keeping observed hazards distinct from unlinked clinical outcomes.",
           formula: "tiers = [hazard, exposure, health_unlinked]"
         },
         {
           op: "Bias Audit",
-          title: "Under-Reporting Check",
-          detail: "Compared ticket volume against settlement density; flagged Ward 114 (Mfuleni) for potential under-reporting rather than low risk.",
+          title: "Prioritise & flag data limitations",
+          detail: "Ranked five Cape Flats, Mfuleni, and Helderberg corridors and flagged Ward 114 for potential under-reporting bias rather than low risk.",
           formula: "flag_if(aoi_count > 30 and ticket_rate == low)"
         }
       ],
