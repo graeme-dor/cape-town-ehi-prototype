@@ -1,0 +1,180 @@
+:root {
+  --forest-950: #12271c;
+  --forest-900: #193627;
+  --maroon-800: #6e1d2a;
+  --cream-50: #f6f3eb;
+  --cream-200: #e2dbca;
+  --ink-900: #17201b;
+  --ink-600: #4d5851;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--cream-50);
+  color: var(--ink-900);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck-stage {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.slide.is-active {
+  display: flex;
+}
+
+/* Slide 1: Tola — Clean Dual Live Portals */
+.slide-tola {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 32px 26px;
+  background: var(--cream-50);
+}
+
+.tola-head h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--forest-950);
+  line-height: 1.15;
+}
+
+.tola-head p {
+  margin: 5px 0 0;
+  font-size: clamp(0.88rem, 1.15vw, 1.02rem);
+  color: var(--ink-600);
+}
+
+.dual-frames {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.frame-card {
+  background: #fff;
+  border: 1px solid var(--cream-200);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 26px rgba(18, 39, 28, 0.08);
+}
+
+.frame-bar {
+  background: var(--forest-900);
+  color: #fff;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.frame-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frame-ext {
+  font-size: 0.69rem;
+  color: #f1cf7a;
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+.frame-ext:hover {
+  text-decoration: underline;
+}
+
+.live-frame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+/* Slide 2: Tulio — Clean Full-Bleed Framework Graphic */
+.slide-tulio {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 18px 24px;
+  background: #f5f2e8;
+}
+
+.slide-tulio img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Discreet Floating Switcher (bottom-right; fades slightly until hovered) */
+.floating-nav {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(18, 39, 28, 0.72);
+  backdrop-filter: blur(8px);
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.floating-nav:hover,
+.floating-nav:focus-within {
+  opacity: 1;
+}
+
+.dot-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dot-btn.is-active {
+  background: var(--maroon-800);
+  color: #fff;
+}

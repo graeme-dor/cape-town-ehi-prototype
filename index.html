@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environmental Health Intelligence</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <div class="workspace">
+    <!-- Clean Full-Height Satellite Map Canvas -->
+    <main class="map-stage">
+      <div id="map" class="map-canvas" aria-label="Interactive geospatial map of Cape Town"></div>
+
+      <!-- Minimal Floating Map Controls: Layers + Analytical Processing Steps (bottom-left empty for Loom webcam) -->
+      <div class="map-hud-top">
+        <button type="button" class="map-pill-btn" id="btn-layers" popovertarget="layer-popover">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M10 3L2.5 7L10 11L17.5 7L10 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M2.5 10.5L10 14.5L17.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 14L10 18L17.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Datasets</span>
+          <span class="layer-count-pill" id="active-layer-count">0</span>
+        </button>
+
+        <button type="button" class="map-pill-btn" id="btn-analysis" popovertarget="analysis-popover">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4 14l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="7" r="1.5" fill="currentColor"/>
+          </svg>
+          <span>Analysis</span>
+          <span class="layer-count-pill pill-maroon" id="active-step-count">0</span>
+        </button>
+      </div>
+
+      <!-- On-Demand Popover: Analytical Processing Steps -->
+      <aside id="analysis-popover" popover="auto" class="layer-popover analysis-popover" aria-label="Analytical processing steps">
+        <div class="popover-head">
+          <h2>Analytical Processing Steps</h2>
+          <button type="button" class="btn-mini-close" popovertarget="analysis-popover" popovertargetaction="hide" aria-label="Close analysis steps">&times;</button>
+        </div>
+        <div class="popover-body" id="analysis-popover-body">
+          <p class="popover-empty">Ask a question to view the spatial operations, disaggregations, and distance calculations executed by the agent.</p>
+        </div>
+      </aside>
+
+      <!-- On-Demand Popover Layer Controls (collapsed by default; light-dismiss) -->
+      <aside id="layer-popover" popover="auto" class="layer-popover" aria-label="Map datasets">
+        <div class="popover-head">
+          <h2>Connected Datasets</h2>
+          <button type="button" class="btn-mini-close" popovertarget="layer-popover" popovertargetaction="hide" aria-label="Close layers">&times;</button>
+        </div>
+
+        <div class="popover-body">
+          <section class="accordion" aria-label="Dataset categories">
+            <details open>
+              <summary>City of Cape Town Open Data</summary>
+              <div class="layer-group">
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="aois">
+                  <span class="swatch swatch-aoi" aria-hidden="true"></span>
+                  <span class="layer-label">Areas of Informality (828)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="refuse-beats">
+                  <span class="swatch swatch-beats" aria-hidden="true"></span>
+                  <span class="layer-label">Refuse Collection Beats (754)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="buildings">
+                  <span class="swatch swatch-bldg" aria-hidden="true"></span>
+                  <span class="layer-label">2D Building Footprints (13,054 · 7 sites)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="watercourses">
+                  <span class="swatch swatch-water" aria-hidden="true"></span>
+                  <span class="layer-label">Open Watercourses (1,611)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="water-quality">
+                  <span class="swatch swatch-wqm" aria-hidden="true"></span>
+                  <span class="layer-label">Water Quality Stations (247)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="health-facilities">
+                  <span class="swatch swatch-clinic" aria-hidden="true"></span>
+                  <span class="layer-label">Health Care Facilities (158)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="health-regions">
+                  <span class="swatch swatch-region" aria-hidden="true"></span>
+                  <span class="layer-label">City Health Regions (8)</span>
+                </label>
+              </div>
+            </details>
+
+            <details open>
+              <summary>Pilot Environmental Layers (Illustrative)</summary>
+              <div class="layer-group">
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="wards-drought">
+                  <span class="swatch swatch-drought" aria-hidden="true"></span>
+                  <span class="layer-label">Drought Exposure by Ward (118)</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="sewer-spills">
+                  <span class="swatch swatch-spill" aria-hidden="true"></span>
+                  <span class="layer-label">Sewer-Spill Incidents</span>
+                </label>
+                <label class="layer-row">
+                  <input type="checkbox" data-layer="priorities">
+                  <span class="swatch swatch-priority" aria-hidden="true"></span>
+                  <span class="layer-label">Priority Investigation Sites</span>
+                </label>
+              </div>
+            </details>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Ultra-Clean Product-Grade Conversational Agent Panel -->
+    <aside class="agent-panel" aria-label="Geospatial Reasoning Agent">
+      <header class="panel-header">
+        <div class="panel-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="16" height="16" fill="none">
+              <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M5.5 17.5L10.5 11.5L14.5 14.5L19 9.5L23 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="19" cy="9.5" r="2.2" fill="#E8B95B"/>
+            </svg>
+          </div>
+          <h1>Environmental Health Intelligence</h1>
+        </div>
+        <button type="button" class="btn-new-chat" id="btn-reset">New chat</button>
+      </header>
+
+      <div class="agent-feed" id="agent-feed" aria-live="polite">
+        <!-- Populated with calm empty state on start; conversation appends cleanly -->
+      </div>
+
+      <div class="composer-wrap">
+        <div class="suggested-block" id="suggested-row">
+          <p class="suggested-heading">Example questions</p>
+          <div class="suggested-row" aria-label="Example questions">
+            <button type="button" class="suggest-chip" data-prompt="Where do gaps in waste collection overlap with densely populated informal settlements?">
+              Where do gaps in waste collection overlap with densely populated informal settlements?
+            </button>
+            <button type="button" class="suggest-chip" data-prompt="Which communities may face the greatest combined environmental health risks from drought exposure, sanitation challenges and wastewater hazards?">
+              Which communities may face the greatest combined environmental health risks from drought exposure, sanitation challenges and wastewater hazards?
+            </button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form" action="#" method="post" aria-label="Ask a spatial question">
+          <label for="chat-input" class="visually-hidden">Ask a geospatial question about Cape Town</label>
+          <textarea
+            id="chat-input"
+            name="query"
+            rows="2"
+            required
+            enterkeyhint="send"
+            placeholder="Ask a question about Cape Town…"
+          ></textarea>
+          <button type="submit" class="btn-send" id="btn-send" aria-label="Send question">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M4 10h11m0 0l-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>

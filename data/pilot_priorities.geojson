@@ -1,0 +1,228 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.66254, -34.02725] },
+      "properties": {
+        "id": "waste-1",
+        "pathway": "waste",
+        "rank": 1,
+        "name": "Victoria Mxenge / Site B",
+        "aoi_refs": "YAB Section 1–3, VE Section, Pond 1 & 2 - Site B",
+        "ward": "Ward 89",
+        "region": "Khayelitsha",
+        "priority_score": 94,
+        "confidence": "High (0.86)",
+        "bias_flag": false,
+        "hazard_summary": "High residential structure density (2,500+ 2D roof footprints in focal tile) overlapping edge-of-beat refuse collection boundaries across 32 mapped informal areas.",
+        "recommended_action": "Review informal settlement cleansing beat capacity and cross-check wheelie-bin / container placement with Solid Waste operations.",
+        "uncertainty_note": "Simulated operational gap score pending formal City data-sharing agreement for service requests and Cleanliness Index drone footage.",
+        "nearest_wqm": "INLD_225 (Pond Site C, Mew Way)",
+        "nearest_clinic": "Site B Youth Clinic / Nolungile CDC",
+        "zoom": 15.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.58936, -33.99669] },
+      "properties": {
+        "id": "waste-2",
+        "pathway": "waste",
+        "rank": 2,
+        "name": "Nyanga / Crossroads Interface",
+        "aoi_refs": "Nyanga 13563, Ntlangano Cres, Winnie Mandela",
+        "ward": "Ward 38",
+        "region": "Klipfontein",
+        "priority_score": 90,
+        "confidence": "High (0.82)",
+        "bias_flag": false,
+        "hazard_summary": "30 mapped Areas of Informality and 3,300+ densely packed structures in Ward 38 with sustained backyarding and infill growth straining scheduled refuse collection beats.",
+        "recommended_action": "Compare structure-to-bin ratios using 8 cm aerial imagery and building footprints; prioritise illegal-dumping hotspot verification.",
+        "uncertainty_note": "Wheelie-bin account comparison is illustrative pending internal Solid Waste data-sharing agreement.",
+        "nearest_wqm": "INLD_12 (Lotus River / N2)",
+        "nearest_clinic": "Crossroads 1 & 2 Clinics / Nyanga CDC",
+        "zoom": 14.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.53780, -33.81850] },
+      "properties": {
+        "id": "waste-3",
+        "pathway": "waste",
+        "rank": 3,
+        "name": "Dunoon & Siyahlala Corridor",
+        "aoi_refs": "Siyahlala - Du Noon, Ekuphumleni 1 & 2",
+        "ward": "Ward 104",
+        "region": "Western / Blaauwberg",
+        "priority_score": 87,
+        "confidence": "Moderate (0.74)",
+        "bias_flag": true,
+        "bias_warning": "Imagery lag flagged: Rapid backyard infill since the 2023 aerial survey introduces demand-estimation uncertainty; recommend targeted drone verification.",
+        "hazard_summary": "31 mapped Areas of Informality and 4,000+ roof footprints concentrated along narrow access lanes where refuse truck routing diverges from settlement density.",
+        "recommended_action": "Schedule targeted Cleanliness Index drone pass to update structure counts and verify informal collection drop-off points.",
+        "uncertainty_note": "2023 building footprints may underestimate current 2026 infill density in fast-growing pockets.",
+        "nearest_wqm": "Diep River / Potsdam reach",
+        "nearest_clinic": "Du Noon CHC",
+        "zoom": 14.6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.36449, -34.02900] },
+      "properties": {
+        "id": "waste-4",
+        "pathway": "waste",
+        "rank": 4,
+        "name": "Imizamo Yethu / Dontse Yakhe",
+        "aoi_refs": "Dontse Yakhe, Imizamo Yethu - SAPS, Imizamo Yethu - Hugenden",
+        "ward": "Ward 74",
+        "region": "Southern / Hout Bay",
+        "priority_score": 84,
+        "confidence": "High (0.81)",
+        "bias_flag": false,
+        "hazard_summary": "24 mapped Areas of Informality on steep hillside terrain in Hout Bay where road-grade constraints limit conventional refuse vehicle penetration, creating localized waste accumulation above the Disa River catchment.",
+        "recommended_action": "Assess perimeter skip placement and pedestrian-access cleansing beats using high-resolution aerial imagery and 5 m contours.",
+        "uncertainty_note": "Slope-constrained informal structures are partially under-captured in automated 2023 roof footprints; requires local verification.",
+        "nearest_wqm": "INLD_249 (Disa River at Bethal Road)",
+        "nearest_clinic": "Hout Bay Clinic",
+        "zoom": 14.8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.57497, -34.01644] },
+      "properties": {
+        "id": "waste-5",
+        "pathway": "waste",
+        "rank": 5,
+        "name": "Samora Machel & Kosovo",
+        "aoi_refs": "Samora Machel, OR Tambo: Kosovo, Galaweni Road",
+        "ward": "Ward 33",
+        "region": "Philippi / Klipfontein",
+        "priority_score": 82,
+        "confidence": "High (0.83)",
+        "bias_flag": false,
+        "hazard_summary": "26 mapped Areas of Informality and 2,370+ structures bordering the Big Lotus River Canal with recurring dumping pressure along drainage servitudes.",
+        "recommended_action": "Coordinate Solid Waste and Stormwater teams to inspect canal-edge dumping sites and verify informal cleansing frequency.",
+        "uncertainty_note": "Service-request ticket density is simulated pending formal City operational data access.",
+        "nearest_wqm": "INLD_11 (Lotus River / Govan Mbeki Rd)",
+        "nearest_clinic": "Weltevreden Valley Clinic",
+        "zoom": 14.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.57497, -34.01644] },
+      "properties": {
+        "id": "comb-1",
+        "pathway": "combined",
+        "rank": 1,
+        "name": "Samora Machel & Kosovo (Big Lotus Canal)",
+        "aoi_refs": "Samora Machel, OR Tambo: Kosovo, Galaweni Road",
+        "ward": "Ward 33",
+        "region": "Klipfontein / Mitchells Plain",
+        "priority_score": 95,
+        "confidence": "High (0.84)",
+        "bias_flag": false,
+        "hazard_summary": "26 mapped informal areas sitting directly along the low-lying Big Lotus River Canal where simulated sewer-spill clusters intersect dry-season low-flow contaminant concentration.",
+        "recommended_action": "Prioritise joint Environmental Health and Catchment/Stormwater field inspection along the Big Lotus River Canal interface.",
+        "uncertainty_note": "Sewer-spill density and drought stress are simulated pilot layers; observed hazards are not yet linked to clinical enteric surveillance.",
+        "nearest_wqm": "INLD_11 (Lotus River / Govan Mbeki Rd)",
+        "nearest_clinic": "Weltevreden Valley Clinic",
+        "zoom": 14.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.66254, -34.02725] },
+      "properties": {
+        "id": "comb-2",
+        "pathway": "combined",
+        "rank": 2,
+        "name": "Victoria Mxenge / Site B (Mew Way Pond)",
+        "aoi_refs": "YAB Section 1–3, VE Section, Pond 1 & 2 - Site B",
+        "ward": "Ward 89",
+        "region": "Khayelitsha",
+        "priority_score": 92,
+        "confidence": "High (0.85)",
+        "bias_flag": false,
+        "hazard_summary": "Dense informal settlements (32 AOIs in focal zone) adjacent to Site B stormwater detention ponds and Mew Way monitoring station (INLD_225) under compounding drought and sanitation stress.",
+        "recommended_action": "Prioritise Environmental Health assessment around Pond 1 & 2 drainage interfaces and cross-check sanitation maintenance logs.",
+        "uncertainty_note": "Clinical/wastewater pathogen linkage with Khayelitsha / Tygerberg partners planned in WP3 subject to ethics approval.",
+        "nearest_wqm": "INLD_225 (Pond Site C, Mew Way)",
+        "nearest_clinic": "Site B Youth Clinic / Khayelitsha Hospital",
+        "zoom": 15.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.67133, -33.99420] },
+      "properties": {
+        "id": "comb-3",
+        "pathway": "combined",
+        "rank": 3,
+        "name": "Mfuleni / Phola Park (Kuils River)",
+        "aoi_refs": "California, Phola Park - Mfuleni, O Nqubelani St",
+        "ward": "Ward 114",
+        "region": "Eastern",
+        "priority_score": 89,
+        "confidence": "Moderate (0.69)",
+        "bias_flag": true,
+        "bias_warning": "Under-reporting bias detected: Low municipal service-request volume despite 41 mapped Areas of Informality and Kuils River drainage exposure. Do not interpret low ticket volume as low risk.",
+        "hazard_summary": "41 mapped informal clusters bordering the Kuils River corridor with elevated eastern drought-stress indicators and sparse formal building extraction.",
+        "recommended_action": "Schedule targeted drone verification survey and community liaison field check to correct reporting-channel gaps before resource allocation.",
+        "uncertainty_note": "Confidence downgraded to Moderate due to sparse ticket activity and rapid peri-urban growth; ground-truthing required.",
+        "nearest_wqm": "Kuils River monitoring reach",
+        "nearest_clinic": "Dr Ivan Toms CDC / Driftsands Satellite",
+        "zoom": 14.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.86990, -34.11755] },
+      "properties": {
+        "id": "comb-4",
+        "pathway": "combined",
+        "rank": 4,
+        "name": "Nomzamo / Lwandle (Soet River)",
+        "aoi_refs": "France 1 - Lwandle, Wag 'n Biejie 3 TRA, Chris Hani Park: Nomzamo",
+        "ward": "Ward 85",
+        "region": "Eastern / Helderberg",
+        "priority_score": 85,
+        "confidence": "High (0.80)",
+        "bias_flag": false,
+        "hazard_summary": "24 mapped Areas of Informality in the Helderberg basin intersecting the open concrete Soet River channel (WQM INLD_213 / INLD_214) under pronounced eastern peri-urban drought pressure.",
+        "recommended_action": "Conduct joint Environmental Health and water-quality verification along the Soet River open channel bordering Lwandle and Nomzamo.",
+        "uncertainty_note": "Sewer-spill recurrence and drought stress indices are simulated pilot inputs pending operational record integration.",
+        "nearest_wqm": "INLD_213 (Soet River, Broadlands Rd)",
+        "nearest_clinic": "Ikwezi CDC / Gustrouw Clinic",
+        "zoom": 14.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.53780, -33.81850] },
+      "properties": {
+        "id": "comb-5",
+        "pathway": "combined",
+        "rank": 5,
+        "name": "Dunoon & Siyahlala (Diep River)",
+        "aoi_refs": "Siyahlala - Du Noon, Ekuphumleni 1 & 2",
+        "ward": "Ward 104",
+        "region": "Western / Northern",
+        "priority_score": 82,
+        "confidence": "Moderate (0.74)",
+        "bias_flag": true,
+        "bias_warning": "Partial imagery lag: Rapid post-2023 infill increases exposure uncertainty along the Potsdam / Diep River drainage edge.",
+        "hazard_summary": "31 mapped Areas of Informality draining toward the Diep River / Potsdam catchment with recurring sanitation pressure during both dry spells and storm flushes.",
+        "recommended_action": "Verify sanitation maintenance response times and update settlement baseline via targeted drone capture.",
+        "uncertainty_note": "Simulated wastewater incidents; health outcomes not yet linked.",
+        "nearest_wqm": "Diep River / Potsdam reach",
+        "nearest_clinic": "Du Noon CHC",
+        "zoom": 14.5
+      }
+    }
+  ]
+}

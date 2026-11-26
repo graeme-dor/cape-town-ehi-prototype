@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cape Town Environmental Health Intelligence — Slides</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+  <main class="deck-stage">
+    <!-- SLIDE 1: TOLA — ACTUAL CAPE TOWN OPEN DATA PORTAL & CITY MAP APP -->
+    <section class="slide is-active" data-slide="0" aria-label="Slide 1: City of Cape Town Data and Apps">
+      <div class="slide-tola">
+        <div class="tola-head">
+          <h1>City of Cape Town: Existing Spatial, Environmental &amp; Operational Data</h1>
+          <p>Extensive municipal datasets and mapping tools already exist — connecting them to anticipate overlapping risks remains the challenge.</p>
+        </div>
+
+        <div class="dual-frames">
+          <div class="frame-card">
+            <div class="frame-bar">
+              <span class="frame-label">City of Cape Town Open Data Portal (Datasets &amp; Categories)</span>
+              <a href="https://odp-cctegis.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer" class="frame-ext">odp-cctegis.opendata.arcgis.com &nearr;</a>
+            </div>
+            <iframe
+              class="live-frame"
+              src="https://odp-cctegis.opendata.arcgis.com/"
+              title="City of Cape Town Open Data Portal"
+              width="800"
+              height="600"
+            ></iframe>
+          </div>
+
+          <div class="frame-card">
+            <div class="frame-bar">
+              <span class="frame-label">City Map Viewer (EGIS Municipal Mapping App)</span>
+              <a href="https://citymaps.capetown.gov.za/EGISViewer/?page=Page" target="_blank" rel="noopener noreferrer" class="frame-ext">citymaps.capetown.gov.za/EGISViewer &nearr;</a>
+            </div>
+            <iframe
+              class="live-frame"
+              src="https://citymaps.capetown.gov.za/EGISViewer/?page=Page"
+              title="City of Cape Town EGIS Map Viewer"
+              width="800"
+              height="600"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TULIO — PLATFORM FRAMEWORK -->
+    <section class="slide" data-slide="1" aria-label="Slide 2: Platform Framework">
+      <div class="slide-tulio">
+        <img
+          src="assets/architecture.png"
+          alt="AI for Urban Environmental Health Intelligence framework: Integrated Data Sources, Multi-Resolution Geospatial Analysis, Generative Geospatial Reasoning Agent, Key Applications, and Real-World Impact"
+          width="1536"
+          height="1024"
+        >
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Floating Slide Switcher (bottom-right; arrow keys also switch slides) -->
+  <nav class="floating-nav" aria-label="Slide switcher">
+    <button type="button" class="dot-btn is-active" data-slide="0">1 &middot; Tola</button>
+    <button type="button" class="dot-btn" data-slide="1">2 &middot; Tulio</button>
+  </nav>
+
+  <script src="slides.js"></script>
+</body>
+</html>
