@@ -990,13 +990,60 @@ function openSiteDetail(siteId, shouldFly) {
 
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
+const devNotice = document.getElementById("dev-notice");
+
+const EXAMPLE_PROMPTS = Array.from(document.querySelectorAll(".suggest-chip"))
+  .map(btn => btn.dataset.prompt || "");
+
+function normalizePrompt(str) {
+  return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function isExamplePrompt(text) {
+  const norm = normalizePrompt(text);
+  return EXAMPLE_PROMPTS.some(p => normalizePrompt(p) === norm);
+}
+
+function showDevelopmentReply(userText) {
+  document.getElementById("empty-state")?.remove();
+  const feed = document.getElementById("agent-feed");
+
+  const userEl = document.createElement("div");
+  userEl.className = "user-bubble";
+  userEl.textContent = userText;
+  feed.appendChild(userEl);
+
+  const turnEl = document.createElement("div");
+  turnEl.className = "agent-turn";
+  turnEl.innerHTML = `
+    <div class="agent-answer">
+      <div class="bias-note" role="status">
+        This platform is currently in development and is limited to the example questions at this time. Please select one of the example questions below to explore the interactive workflow.
+      </div>
+    </div>
+  `;
+  feed.appendChild(turnEl);
+  scrollFeed();
+}
+
+chatInput?.addEventListener("input", () => {
+  if (!devNotice) return;
+  const val = chatInput.value.trim();
+  devNotice.hidden = val.length === 0;
+});
 
 chatForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   const q = chatInput.value.trim();
   if (!q || state.busy) return;
   chatInput.value = "";
-  handleQuery(q);
+  if (isExamplePrompt(q)) {
+    if (devNotice) devNotice.hidden = true;
+    handleQuery(q);
+  } else {
+    if (devNotice) devNotice.hidden = false;
+    showDevelopmentReply(q);
+  }
 });
 
 chatInput?.addEventListener("keydown", (e) => {
@@ -1006,15 +1053,21 @@ chatInput?.addEventListener("keydown", (e) => {
   }
 });
 
-// Clicking an example prompt fills and submits it cleanly (no auto-play!)
+// Clicking an example prompt hides any notice and runs the workflow cleanly
 document.querySelectorAll(".suggest-chip").forEach(btn => {
   btn.addEventListener("click", () => {
     if (state.busy) return;
+    if (devNotice) devNotice.hidden = true;
+    if (chatInput) chatInput.value = "";
     handleQuery(btn.dataset.prompt);
   });
 });
 
-document.getElementById("btn-reset")?.addEventListener("click", resetChat);
+document.getElementById("btn-reset")?.addEventListener("click", () => {
+  if (devNotice) devNotice.hidden = true;
+  if (chatInput) chatInput.value = "";
+  resetChat();
+});
 
 document.querySelectorAll('input[type="checkbox"][data-layer]').forEach(cb => {
   cb.addEventListener("change", () => setLayerGroupVisible(cb.dataset.layer, cb.checked));
